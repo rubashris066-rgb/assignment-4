@@ -1,0 +1,107 @@
+Week 4 – Mini Project
+Employee Management System with File Storage
+Features:
+- Add employee details.
+- Display employee details.
+- Store employee data in a file.
+#include <stdio.h>
+struct Employee
+{
+    int id;
+    char name[30];
+    float salary;
+};
+int main()
+{
+    struct Employee e;
+    FILE *fp;
+    int choice;
+    do
+    {
+        printf("\n1. Add Employee");
+        printf("\n2. Display Employees");
+        printf("\n3. Exit");
+        printf("\nEnter choice: ");
+        scanf("%d", &choice);
+        switch(choice)
+        {
+            case 1:
+                fp = fopen("employee.txt", "a");
+
+                if(fp == NULL)
+                {
+                    printf("File error");
+                    return 1;
+                }
+                printf("Enter ID: ");
+                scanf("%d", &e.id);
+
+                printf("Enter Name: ");
+                scanf("%29s", e.name);
+                printf("Enter Salary: ");
+                scanf("%f", &e.salary);
+
+                fprintf(fp, "%d %s %.2f\n",
+                        e.id, e.name, e.salary);
+                fclose(fp);
+                printf("Employee added successfully\n");
+                break;
+            case 2:
+                fp = fopen("employee.txt", "r");
+                if(fp == NULL)
+                {
+                    printf("No employee records found\n");
+                    break;
+                }
+                printf("\n--- Employee Details ---\n");
+                while(fscanf(fp, "%d %29s %f",
+                       &e.id, e.name, &e.salary) == 3)
+                {
+                    printf("\nID: %d", e.id);
+                    printf("\nName: %s", e.name);
+                    printf("\nSalary: %.2f\n", e.salary);
+                }
+                fclose(fp);
+                break;
+            case 3:
+                printf("Exiting...");
+                break;
+            default:
+                printf("Invalid Choice");
+        }
+    } while(choice != 3);
+    return 0;
+}
+Sample Output:
+1. Add Employee
+2. Display Employees
+3. Exit
+Enter choice: 1
+Enter ID: 101
+Enter Name: Arun
+Enter Salary: 25000
+Employee added successfully
+1. Add Employee
+2. Display Employees
+3. Exit
+Enter choice: 2
+--- Employee Details ---
+ID: 101
+Name: Arun
+Salary: 25000.00
+1. Add Employee
+2. Display Employees
+3. Exit
+Enter choice: 3
+Exiting...
+Week 4 Completed
+Important concepts to remember for exams:
+- struct – Creates a structure.
+- fopen() – Opens a file.
+- fprintf() – Writes data into a file.
+- fscanf() – Reads data from a file.
+- fgetc() – Reads one character.
+- fclose() – Closes a file.
+- "r" – Read mode.
+- "w" – Write mode.
+- "a" – Append mode.
