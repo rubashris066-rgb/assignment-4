@@ -1,0 +1,97 @@
+Week 4 – Assignments (C Programming)
+1. Create Structure for Student (Name, Age, Marks)
+#include <stdio.h>
+struct Student
+{
+    char name[30];
+    int age;
+    float marks;
+};
+int main()
+{
+    struct Student s = {"Arun", 20, 85.5};
+
+    printf("Name: %s\n", s.name);
+    printf("Age: %d\n", s.age);
+    printf("Marks: %.2f", s.marks);
+    return 0;
+}
+Output:
+Name: Arun
+Age: 20
+Marks: 85.50
+2. Write Structure Data to File and Read It Back
+#include <stdio.h>
+struct Student
+{
+    char name[30];
+    int age;
+    float marks;
+};
+int main()
+{
+    struct Student s = {"Arun", 20, 85.5}, r;
+    FILE *fp;
+    fp = fopen("student.txt", "w");
+    fprintf(fp, "%s %d %.2f", s.name, s.age, s.marks);
+    fclose(fp);
+    fp = fopen("student.txt", "r");
+    fscanf(fp, "%s %d %f", r.name, &r.age, &r.marks);
+    printf("Name: %s\n", r.name);
+    printf("Age: %d\n", r.age);
+    printf("Marks: %.2f", r.marks);
+    fclose(fp);
+    return 0;
+}
+Output:
+Name: Arun
+Age: 20
+Marks: 85.50
+3. Count Number of Lines in a File
+#include <stdio.h>
+int main()
+{
+    FILE *fp;
+    char ch;
+    int count = 0;
+    fp = fopen("data.txt", "r");
+    if(fp == NULL)
+    {
+        printf("File not found");
+        return 1;
+    }
+    while((ch = fgetc(fp)) != EOF)
+    {
+        if(ch == '\n')
+            count++;
+    }
+    printf("Number of lines = %d", count);
+
+    fclose(fp);
+    return 0;
+}
+Sample data.txt:
+Hello
+Welcome
+C Programming
+Output:
+Number of lines = 3
+4. Append Data to Existing File
+#include <stdio.h>
+int main()
+{
+    FILE *fp;
+    fp = fopen("data.txt", "a");
+    if(fp == NULL)
+    {
+        printf("File cannot be opened");
+        return 1;
+    }
+    fprintf(fp, "\nWelcome to C Programming");
+    fclose(fp);
+    printf("Data appended successfully");
+
+    return 0;
+}
+Output:
+Data appended successfully              
